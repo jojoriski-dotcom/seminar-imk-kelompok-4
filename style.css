@@ -1,0 +1,92 @@
+/* Warna (kontras terhadap latarnya sudah dipilih untuk Level AA) */
+:root {
+  color-scheme: light;
+  --teks: #14213d;
+  --latar: #ffffff;
+  --utama: #0b5c66;
+  --lembut: #eef5f6;
+  --aksen: #ffd166;
+  --garis: #5c6b7a;
+  --galat: #a4001d;
+  --sukses: #1b6e3a;
+}
+
+/* 1. DASAR: ponsel, tanpa media query */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--latar); color: var(--teks);
+  font: 1rem/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--utama); }
+h1 { font-size: 2rem; line-height: 1.15; margin-block: 0; text-wrap: balance; }
+h2 { font-size: 1.5rem; margin-block: 0 1rem; }
+h3 { font-size: 1.125rem; margin-block: 0; }
+:focus-visible { outline: 3px solid var(--utama); outline-offset: 2px; }
+
+.lewati { position: absolute; inset-inline-start: -999rem; background: var(--aksen);
+  color: var(--teks); padding: .75rem 1rem; z-index: 2; }
+.lewati:focus { inset-inline-start: 1rem; top: 1rem; }
+
+/* Header */
+.kepala { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
+  padding: .75rem 1rem; border-block-end: 4px solid var(--utama); }
+.logo { display: inline-flex; align-items: center; min-height: 44px;
+  margin-inline-end: auto; font-weight: 800; text-decoration: none; }
+.menu { order: 1; width: 100%; }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu a { display: flex; align-items: center; min-height: 44px; min-width: 44px; }
+.js .menu { display: none; }
+.js .menu.buka { display: block; }
+
+/* Kontrol: target sentuh minimal 44 px, tanpa lebar tetap */
+button, select, input, .tombol { font: inherit; min-height: 44px; min-width: 44px; }
+input, select { border: 2px solid var(--garis); border-radius: 6px;
+  padding: .5rem .75rem; background: var(--latar); color: var(--teks); }
+.btn-menu { border: 2px solid var(--utama); border-radius: 6px; background: var(--latar);
+  color: var(--utama); padding-inline: 1rem; cursor: pointer; }
+.tombol { display: inline-flex; justify-content: center; align-items: center;
+  width: 100%; padding: .5rem 1.5rem; border: 0; border-radius: 6px;
+  background: var(--utama); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; }
+
+/* Isi */
+.tata-letak { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem;
+  width: min(100% - 2rem, 72rem); margin-inline: auto; padding-block: 2rem; }
+.rincian { background: var(--aksen); border-radius: 12px; padding: 1.25rem; }
+.rincian dl { margin-block: 0 1.25rem; }
+.rincian dt { font-size: .875rem; }
+.rincian dd { margin: 0 0 .75rem; font-weight: 700; font-size: 1.125rem; }
+.kartu-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.kartu { background: var(--lembut); border-radius: 12px; overflow: hidden; }
+.kartu img { width: 100%; }
+.kartu h3, .kartu p { margin-inline: 1rem; }
+.kartu h3 { margin-block-start: .75rem; }
+
+/* Formulir */
+form { display: grid; gap: .25rem; max-width: 32rem; }
+label { font-weight: 600; }
+.galat { min-height: 1.5rem; margin: 0 0 .5rem; color: var(--galat); }
+[aria-invalid="true"] { border-color: var(--galat); }
+#status { color: var(--sukses); font-weight: 700; }
+
+footer { background: var(--teks); color: #fff; padding: 1.5rem 1rem; text-align: center;
+  overflow-wrap: anywhere; }
+footer a { color: #fff; display: inline-block; min-height: 44px; }
+footer a:focus-visible { outline-color: var(--aksen); }
+
+/* 2. TABLET: >= 768px */
+@media (min-width: 48rem) {
+  .btn-menu { display: none; }
+  .menu, .js .menu { display: block; order: 0; width: auto; margin-inline-end: auto; }
+  .menu ul { display: flex; gap: 1.5rem; }
+  .logo { margin-inline-end: 1rem; }
+  h1 { font-size: 2.75rem; }
+  .kartu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tombol { width: auto; justify-self: start; }
+}
+
+/* 3. DESKTOP: >= 1024px */
+@media (min-width: 64rem) {
+  .tata-letak { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; }
+  .info, .pembicara, .daftar { grid-column: 1; }
+  .rincian { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 1rem; }
+  .kartu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

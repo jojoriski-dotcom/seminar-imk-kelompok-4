@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="judulTab">Pendaftaran Seminar Nasional</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="lewati" href="#konten" data-i18n="lewati">Lewati ke konten utama</a>
+
+  <header class="kepala">
+    <a class="logo" href="#konten">SemNas TI 2027</a>
+    <button type="button" class="btn-menu" aria-expanded="false" aria-controls="menu" data-i18n="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Menu utama" data-i18n-label="menuUtama">
+      <ul>
+        <li><a href="#info" data-i18n="navInfo">Informasi</a></li>
+        <li><a href="#pembicara" data-i18n="navPembicara">Pembicara</a></li>
+        <li><a href="#daftar" data-i18n="navDaftar">Pendaftaran</a></li>
+      </ul>
+    </nav>
+    <label for="bahasa" data-i18n="bahasa">Bahasa</label>
+    <select id="bahasa">
+      <option value="id" lang="id">Indonesia</option>
+      <option value="en" lang="en">English</option>
+    </select>
+  </header>
+
+  <main id="konten" class="tata-letak" tabindex="-1">
+    <section id="info" class="info" aria-labelledby="judul">
+      <h1 id="judul" data-i18n="judul">Seminar Nasional: Teknologi untuk Semua</h1>
+    </section>
+
+    <aside class="rincian" aria-label="Rincian acara" data-i18n-label="rincian">
+      <dl>
+        <dt data-i18n="labelTanggal">Tanggal</dt>
+        <dd><time id="tanggal" datetime="2027-02-20">Sabtu, 20 Februari 2027</time></dd>
+        <dt data-i18n="labelLokasi">Lokasi</dt>
+        <dd data-i18n="lokasi">Aula Kampus, Banjarmasin</dd>
+        <dt data-i18n="labelBiaya">Biaya pendaftaran</dt>
+        <dd id="biaya" data-nilai="75000">Rp 75.000</dd>
+      </dl>
+      <a class="tombol" href="#daftar" data-i18n="ajakan">Isi formulir pendaftaran</a>
+    </aside>
+
+    <section id="pembicara" class="pembicara" aria-labelledby="h-pembicara">
+      <h2 id="h-pembicara" data-i18n="navPembicara">Pembicara</h2>
+      <div class="kartu-grid">
+        <article class="kartu">
+          <img src="img/p1-640.jpg" srcset="img/p1-320.jpg 320w, img/p1-640.jpg 640w" sizes="(min-width: 64rem) 20vw, (min-width: 48rem) 50vw, 100vw" width="640" height="640" alt="Foto Pembicara Satu" data-i18n-alt="alt1">
+          <h3>Pembicara Satu</h3>
+          <p data-i18n="topik1">Aksesibilitas web</p>
+        </article>
+        <article class="kartu">
+          <img src="img/p2-640.jpg" srcset="img/p2-320.jpg 320w, img/p2-640.jpg 640w" sizes="(min-width: 64rem) 20vw, (min-width: 48rem) 50vw, 100vw" width="640" height="640" alt="Foto Pembicara Dua" data-i18n-alt="alt2">
+          <h3>Pembicara Dua</h3>
+          <p data-i18n="topik2">Desain antarmuka seluler</p>
+        </article>
+        <article class="kartu">
+          <img src="img/p3-640.jpg" srcset="img/p3-320.jpg 320w, img/p3-640.jpg 640w" sizes="(min-width: 64rem) 20vw, (min-width: 48rem) 50vw, 100vw" width="640" height="640" alt="Foto Pembicara Tiga" data-i18n-alt="alt3">
+          <h3>Pembicara Tiga</h3>
+          <p data-i18n="topik3">Internasionalisasi aplikasi</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="daftar" class="daftar" aria-labelledby="h-daftar">
+      <h2 id="h-daftar" data-i18n="navDaftar">Pendaftaran</h2>
+      <p data-i18n="wajib">Semua isian wajib diisi.</p>
+      <form id="formulir" novalidate>
+        <label for="nama" data-i18n="nama">Nama lengkap</label>
+        <input id="nama" name="nama" autocomplete="name" required aria-describedby="nama-galat">
+        <p id="nama-galat" class="galat" aria-live="polite"></p>
+
+        <label for="email" data-i18n="email">Alamat email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-galat">
+        <p id="email-galat" class="galat" aria-live="polite"></p>
+
+        <label for="ponsel" data-i18n="ponsel">Nomor ponsel</label>
+        <input id="ponsel" name="ponsel" type="tel" autocomplete="tel" required aria-describedby="ponsel-galat">
+        <p id="ponsel-galat" class="galat" aria-live="polite"></p>
+
+        <label for="instansi" data-i18n="instansi">Asal instansi</label>
+        <input id="instansi" name="instansi" autocomplete="organization" required aria-describedby="instansi-galat">
+        <p id="instansi-galat" class="galat" aria-live="polite"></p>
+
+        <label for="sesi" data-i18n="sesi">Pilihan sesi</label>
+        <select id="sesi" name="sesi" required aria-describedby="sesi-galat">
+          <option value="" data-i18n="pilihSesi">Pilih sesi</option>
+          <option value="pagi" data-i18n="pagi">Sesi pagi</option>
+          <option value="siang" data-i18n="siang">Sesi siang</option>
+        </select>
+        <p id="sesi-galat" class="galat" aria-live="polite"></p>
+
+        <button type="submit" class="tombol" data-i18n="kirim">Daftar sekarang</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="kontak">Kontak penyelenggara:</p>
+    <p><a href="mailto:panitia@example.com">panitia@example.com</a></p>
+  </footer>
+</body>
+</html>
